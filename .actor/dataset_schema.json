@@ -1,0 +1,120 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "index": {
+        "type": "integer",
+        "description": "Position of the review in the input (0-based)",
+        "nullable": true,
+        "example": 0
+      },
+      "rating": {
+        "type": "number",
+        "description": "Rating 1-5 parsed from values like 5, \"5 estrelas\" or \"4,5\"; null if unparseable",
+        "nullable": true,
+        "example": 1
+      },
+      "ratingBucket": {
+        "type": "string",
+        "description": "detractor (1-2), neutral (3), promoter (4-5) or unknown",
+        "nullable": true,
+        "example": "detractor"
+      },
+      "sentiment": {
+        "type": "string",
+        "description": "positive, neutral or negative (rule-based keywords + rating, not AI)",
+        "nullable": true,
+        "example": "negative"
+      },
+      "sentimentScore": {
+        "type": "integer",
+        "description": "Transparent score: positive keyword hits - negative hits + rating signal (+2/-2)",
+        "nullable": true,
+        "example": -4
+      },
+      "sentimentMethod": {
+        "type": "string",
+        "description": "How sentiment was computed",
+        "nullable": true,
+        "example": "rule-based keywords + rating (not AI)"
+      },
+      "detectedLanguage": {
+        "type": "string",
+        "description": "pt, en or es",
+        "nullable": true,
+        "example": "pt"
+      },
+      "themes": {
+        "type": "array",
+        "description": "Detected themes: service, delivery, price, cleanliness, wait_time, quality, staff, food, location_parking",
+        "nullable": true,
+        "example": [
+          "service",
+          "wait_time"
+        ]
+      },
+      "urgencyScore": {
+        "type": "integer",
+        "description": "Urgency 0-100: low rating, negative/complaint/refund/health/legal keywords, unanswered and recent reviews score higher",
+        "nullable": true,
+        "example": 95
+      },
+      "priority": {
+        "type": "string",
+        "description": "high, medium or low",
+        "nullable": true,
+        "example": "high"
+      },
+      "replied": {
+        "type": "boolean",
+        "description": "Whether the business already replied",
+        "nullable": true,
+        "example": false
+      },
+      "unansweredNegative": {
+        "type": "boolean",
+        "description": "True when rating <= 2 or negative sentiment AND not replied",
+        "nullable": true,
+        "example": true
+      },
+      "date": {
+        "type": "string",
+        "description": "Normalized date YYYY-MM-DD when parseable, else null",
+        "nullable": true,
+        "example": "2026-12-12"
+      },
+      "location": {
+        "type": "string",
+        "description": "Store/unit/location as provided, else null",
+        "nullable": true,
+        "example": "Loja Centro"
+      },
+      "text": {
+        "type": "string",
+        "description": "Review text as provided",
+        "nullable": true,
+        "example": "Péssimo atendimento..."
+      },
+      "suggestedReplyDraft": {
+        "type": "string",
+        "description": "Reply DRAFT in the detected language for human approval. Never auto-posted.",
+        "nullable": true,
+        "example": "Pedimos desculpas..."
+      },
+      "replyDraftRequiresHumanApproval": {
+        "type": "boolean",
+        "description": "Always true: a human must review/edit/approve the draft before posting",
+        "nullable": true,
+        "example": true
+      },
+      "author": {
+        "type": "string",
+        "description": "Author name, present ONLY when dropAuthorNames=false",
+        "nullable": true,
+        "example": "Cliente Exemplo"
+      }
+    }
+  }
+}
